@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>画像のデジタル化とRGB脱力フォトスタジオ | 高校「情報I」第3章 体験ラボ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=JetBrains+Mono:wght@600;800&family=M+PLUS+Rounded+1c:wght@500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./lego-base.css">
+    <link rel="stylesheet" href="./lego-suite.css">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <!-- カメラシャッター＆判定コールアウト -->
+    <div id="shutter-flash" class="shutter-flash" aria-hidden="true"></div>
+    <div id="judge-callout" class="judge-callout" aria-live="polite">
+        <div id="judge-main" class="judge-main">JUST RGB!!</div>
+        <div id="judge-sub" class="judge-sub">+300 PT</div>
+    </div>
+
+    <div class="studio-shell">
+        <!-- カメラファインダー風 トップHUD -->
+        <header class="cam-hud">
+            <div class="hud-left">
+                <span class="rec-pill"><span class="rec-dot"></span>REC // CH.3</span>
+                <div class="hud-title-wrap">
+                    <div class="hud-title">画像のデジタル化とRGB脱力フォトスタジオ</div>
+                    <div class="hud-specs mono">24-BIT FULL COLOR · 2025/2026共通テスト対応</div>
+                </div>
+            </div>
+
+            <div class="hud-meters">
+                <div class="hud-stat">
+                    <small>SCORE</small>
+                    <strong id="hud-score" class="mono">0</strong>
+                </div>
+                <div class="hud-stat">
+                    <small>MISSION</small>
+                    <strong id="hud-progress" class="mono">0 / 4</strong>
+                </div>
+                <div class="hud-stat role-stat">
+                    <small>RANK</small>
+                    <strong id="hud-job">時給1,100円 暗室見習い</strong>
+                </div>
+            </div>
+
+            <nav class="hud-actions" aria-label="スタジオツール">
+                <button type="button" class="hud-btn" id="btn-to-title">🏠 表紙</button>
+                <button type="button" class="hud-btn btn-gold" id="btn-open-mock">📋 共通テスト演習</button>
+                <button type="button" class="hud-btn btn-pink" id="btn-open-hub">🔥 特訓＆推し</button>
+                <button type="button" class="hud-btn" id="btn-open-memo">📝 メモ</button>
+                <button type="button" class="hud-btn" id="btn-open-proj">📺 投影</button>
+                <button type="button" class="hud-btn" id="btn-open-guide">📖 虎の巻</button>
+                <button type="button" class="hud-btn" id="btn-toggle-bgm">🎵 BGM:OFF</button>
+                <button type="button" class="hud-btn is-on" id="btn-toggle-se">🔊 SE:ON</button>
+            </nav>
+        </header>
+
+        <!-- ========== 1. タイトル画面 ========== -->
+        <section id="screen-title" class="screen active">
+            <div class="title-card">
+                <div class="title-visual-col">
+                    <div class="viewfinder-frame">
+                        <span class="vf-corner tl"></span>
+                        <span class="vf-corner tr"></span>
+                        <span class="vf-corner bl"></span>
+                        <span class="vf-corner br"></span>
+                        <span class="vf-badge mono">ISO 256 · F/2.8 · RGB888</span>
+                        <img src="./rgb_studio_hero.jpg" alt="脱力ボクバナナと虚無たこ焼きのRGBフォトスタジオ" class="hero-img">
+                    </div>
+
+                    <div class="mascot-talk">
+                        <div class="avatar-ring">
+                            <img src="./rgb_banana_avatar.jpg" alt="ボクバナナ" class="avatar-img">
+                            <span class="avatar-acc js-char-acc"></span>
+                        </div>
+                        <div class="talk-bubble">
+                            <div class="talk-name">📷 自称カメラマン・ボクバナナ（<span class="js-char-job">時給1,100円 暗室見習い</span>）</div>
+                            <p>「画素を半分にしたらデータ量も半分とか言われてもう無理…早く4ミッション撮ってコタツで14時間寝たいバナ…」</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="title-info-col">
+                    <div class="ch-tag-row">
+                        <span class="ch-tag r">R: 標本化・量子化</span>
+                        <span class="ch-tag g">G: RGB加法混色</span>
+                        <span class="ch-tag b">B: ラスタvsベクタ＆動画</span>
+                    </div>
+                    <h1 class="main-logo">
+                        <span class="logo-sub">高校「情報I」第3章 体験シミュレーター＆演習</span>
+                        画像のデジタル化と<br><span class="rgb-gradient">RGB脱力フォトスタジオ</span>
+                    </h1>
+                    <p class="lead-copy">
+                        画素モザイク・光の三原色・16倍拡大ジャギー・動画サイズ削減バトルを<strong>手で触って体感</strong>し、共通テスト頻出の計算＆引っかけ問題を一撃攻略！
+                    </p>
+
+                    <button type="button" class="cta-start pulse-glow" id="btn-start-lab">
+                        📸 体験フォトスタジオを開幕する（全4ステージ）
+                    </button>
+
+                    <div class="title-quick-grid">
+                        <button type="button" class="quick-btn gold" id="btn-title-mock">📋 共通テスト演習(2類題)</button>
+                        <button type="button" class="quick-btn pink" id="btn-title-redpen">🖍️ 勘違い赤ペン添削</button>
+                        <button type="button" class="quick-btn cyan" id="btn-title-speed">⚡ 60秒スピード検定</button>
+                        <button type="button" class="quick-btn lime" id="btn-title-wardrobe">👗 着せ替え＆実績</button>
+                    </div>
+
+                    <div class="title-mini-note">
+                        <span>🎯 2025/2026共通テスト追試・進研模試の罠を完全網羅</span>
+                        <span>🎵 BGM: 魔王魂</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 2. メイン体験ラボ画面 ========== -->
+        <section id="screen-lab" class="screen">
+            <!-- ステージ切替ステッパー -->
+            <div class="stage-tabs" role="tablist">
+                <button type="button" class="stage-tab active" data-stage="1" id="tab-stage-1">
+                    <span class="st-num">1</span>
+                    <span class="st-lbl">標本化＆量子化</span>
+                    <span class="st-mark" id="mark-s1">未</span>
+                </button>
+                <button type="button" class="stage-tab" data-stage="2" id="tab-stage-2">
+                    <span class="st-num">2</span>
+                    <span class="st-lbl">RGB混色＆16進</span>
+                    <span class="st-mark" id="mark-s2">未</span>
+                </button>
+                <button type="button" class="stage-tab" data-stage="3" id="tab-stage-3">
+                    <span class="st-num">3</span>
+                    <span class="st-lbl">ラスタvsベクタ</span>
+                    <span class="st-mark" id="mark-s3">未</span>
+                </button>
+                <button type="button" class="stage-tab" data-stage="4" id="tab-stage-4">
+                    <span class="st-num">4</span>
+                    <span class="st-lbl">動画サイズ削減</span>
+                    <span class="st-mark" id="mark-s4">未</span>
+                </button>
+            </div>
+
+            <!-- 2カラム メインワークスペース -->
+            <div class="lab-workspace">
+                <!-- 左ペイン：ビューファインダー＆Canvasシミュレーター -->
+                <div class="lab-left">
+                    <div class="monitor-frame">
+                        <div class="monitor-head">
+                            <span id="mon-badge" class="mon-badge mono">STAGE 1 // SAMPLING &amp; QUANTIZATION</span>
+                            <span id="mon-status" class="mon-status mono">32×32 px · 24bit</span>
+                        </div>
+
+                        <div class="canvas-wrap">
+                            <canvas id="studio-canvas" width="520" height="300"></canvas>
+                            <div id="pixel-probe" class="pixel-probe mono">
+                                👆 画像をタップすると1画素のRGB＆2進数(24bit)を顕微鏡表示！
+                            </div>
+                        </div>
+
+                        <!-- リアルタイム計算バー -->
+                        <div class="live-metrics" id="live-metrics">
+                            <div class="metric-cell">
+                                <small id="m1-lbl">総画素数</small>
+                                <strong id="m1-val" class="mono">1,024 px</strong>
+                            </div>
+                            <div class="metric-cell">
+                                <small id="m2-lbl">1画素のbit数</small>
+                                <strong id="m2-val" class="mono">24 bit (3 B)</strong>
+                            </div>
+                            <div class="metric-cell highlight">
+                                <small id="m3-lbl">非圧縮データ量</small>
+                                <strong id="m3-val" class="mono">3,072 B</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ボクバナナの脱力つぶやき -->
+                    <div class="lab-talk">
+                        <div class="avatar-ring sm">
+                            <img src="./rgb_banana_avatar.jpg" alt="ボクバナナ" class="avatar-img">
+                            <span class="avatar-acc js-char-acc"></span>
+                        </div>
+                        <div class="lab-talk-txt" id="lab-mascot-msg">
+                            スライダーを動かして、画素数と階調数でデータ量がどう変わるか観察するバナ！
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 右ペイン：操作コンソール＆ミッションカード -->
+                <div class="lab-right">
+                    <!-- STAGE 1 パネル -->
+                    <div class="ctrl-panel active" id="panel-stage-1">
+                        <div class="mission-box" id="s1-mission-box">
+                            <div class="mission-head">
+                                <span class="m-pill">MISSION 1 / 4</span>
+                                <strong id="s1-mission-title">縦横を半分(32×32 → 16×16)にして変化を確認！</strong>
+                            </div>
+                            <p class="mission-desc" id="s1-mission-desc">
+                                まず解像度を <code>16×16</code> に下げて「総画素数が何分の1になったか」を見てみよう！
+                            </p>
+                        </div>
+
+                        <div class="ctrl-group">
+                            <div class="ctrl-label-row">
+                                <label>① 標本化（解像度：横×縦の画素数）</label>
+                                <span id="s1-res-val" class="val-pill cyan mono">32×32</span>
+                            </div>
+                            <div class="seg-btns" id="s1-res-btns">
+                                <button type="button" class="seg-btn" data-res="8">8×8</button>
+                                <button type="button" class="seg-btn" data-res="16">16×16</button>
+                                <button type="button" class="seg-btn active" data-res="32">32×32</button>
+                                <button type="button" class="seg-btn" data-res="64">64×64</button>
+                            </div>
+                        </div>
+
+                        <div class="ctrl-group">
+                            <div class="ctrl-label-row">
+                                <label>② 量子化（階調数 ＆ 量子化ビット数）</label>
+                                <span id="s1-bit-val" class="val-pill pink mono">24bit フルカラー</span>
+                            </div>
+                            <div class="seg-btns five" id="s1-bit-btns">
+                                <button type="button" class="seg-btn" data-bit="1">1bit<small>2色</small></button>
+                                <button type="button" class="seg-btn" data-bit="2">2bit<small>4階調</small></button>
+                                <button type="button" class="seg-btn" data-bit="4">4bit<small>16階調</small></button>
+                                <button type="button" class="seg-btn" data-bit="8">8bit<small>256灰</small></button>
+                                <button type="button" class="seg-btn active" data-bit="24">24bit<small>RGB</small></button>
+                            </div>
+                        </div>
+
+                        <div class="ctrl-row-inline">
+                            <button type="button" class="mini-toggle active" id="btn-s1-grid">▦ 画素グリッド: ON</button>
+                            <span class="formula-chip mono">データ量 = 画素数 × bit ÷ 8</span>
+                        </div>
+
+                        <!-- ミッション確認クイズ -->
+                        <div class="check-card" id="s1-quiz-card">
+                            <div class="check-q" id="s1-quiz-q">🔒 まず解像度を「16×16」に変更して面積の減り方を確認しよう！</div>
+                            <div class="check-opts" id="s1-quiz-opts"></div>
+                        </div>
+                    </div>
+
+                    <!-- STAGE 2 パネル -->
+                    <div class="ctrl-panel" id="panel-stage-2">
+                        <div class="mission-box">
+                            <div class="mission-head">
+                                <span class="m-pill">MISSION 2 / 4</span>
+                                <strong id="s2-mission-title">光の三原色RGBでターゲット色を3連調合！</strong>
+                            </div>
+                            <div class="target-color-bar">
+                                <div class="swatch-pair">
+                                    <div class="swatch-item">
+                                        <span class="swatch-box" id="s2-target-swatch"></span>
+                                        <div>
+                                            <small>お題カラー (<span id="s2-step-num">1/3</span>)</small>
+                                            <strong id="s2-target-name">シアン（水色）</strong>
+                                        </div>
+                                    </div>
+                                    <div class="swatch-item">
+                                        <span class="swatch-box" id="s2-cur-swatch"></span>
+                                        <div>
+                                            <small>あなたの調合</small>
+                                            <strong id="s2-cur-hex" class="mono">#FF0000</strong>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button type="button" class="mini-toggle" id="btn-s2-mode">💡 光RGB(加法) ⇄ 🖨️ CMY(減法)</button>
+                            </div>
+                        </div>
+
+                        <div class="rgb-sliders">
+                            <div class="rgb-row r">
+                                <span class="rgb-tag">R 赤</span>
+                                <input type="range" id="sl-r" min="0" max="255" step="15" value="255">
+                                <span class="rgb-read mono" id="read-r">255 (FF)</span>
+                                <button type="button" class="snap-btn" data-ch="r" data-v="0">0</button>
+                                <button type="button" class="snap-btn" data-ch="r" data-v="255">255</button>
+                            </div>
+                            <div class="rgb-row g">
+                                <span class="rgb-tag">G 緑</span>
+                                <input type="range" id="sl-g" min="0" max="255" step="15" value="0">
+                                <span class="rgb-read mono" id="read-g">0 (00)</span>
+                                <button type="button" class="snap-btn" data-ch="g" data-v="0">0</button>
+                                <button type="button" class="snap-btn" data-ch="g" data-v="255">255</button>
+                            </div>
+                            <div class="rgb-row b">
+                                <span class="rgb-tag">B 青</span>
+                                <input type="range" id="sl-b" min="0" max="255" step="15" value="0">
+                                <span class="rgb-read mono" id="read-b">0 (00)</span>
+                                <button type="button" class="snap-btn" data-ch="b" data-v="0">0</button>
+                                <button type="button" class="snap-btn" data-ch="b" data-v="255">255</button>
+                            </div>
+                        </div>
+
+                        <div class="bit24-strip mono" id="s2-bin-read">
+                            R: 11111111 | G: 00000000 | B: 00000000 （計 24bit = 3Byte）
+                        </div>
+
+                        <button type="button" class="action-submit" id="btn-s2-shoot">📸 この色でシャッターを切る！</button>
+                    </div>
+
+                    <!-- STAGE 3 パネル -->
+                    <div class="ctrl-panel" id="panel-stage-3">
+                        <div class="mission-box">
+                            <div class="mission-head">
+                                <span class="m-pill">MISSION 3 / 4</span>
+                                <strong>10倍以上に拡大して「ジャギー」の正体を暴け！</strong>
+                            </div>
+                            <p class="mission-desc">
+                                左は<strong>ラスタ形式（画素の集合）</strong>、右は<strong>ベクタ形式（座標・数式計算）</strong>。ズームスライダーを右へ動かしてみよう！
+                            </p>
+                        </div>
+
+                        <div class="ctrl-group">
+                            <div class="ctrl-label-row">
+                                <label>🔍 拡大倍率（顕微鏡ズーム）</label>
+                                <span id="s3-zoom-val" class="val-pill gold mono">1.0×</span>
+                            </div>
+                            <input type="range" id="sl-zoom" min="1" max="16" step="1" value="1" class="wide-range">
+                            <div class="zoom-ticks mono"><span>1× (等倍)</span><span>4×</span><span>8×</span><span>12×</span><span>16× (極限)</span></div>
+                        </div>
+
+                        <div class="compare-mini-grid">
+                            <div class="cmp-card r">
+                                <strong>🖼️ ラスタ形式（BMP/PNG/JPEG）</strong>
+                                <span>点(画素)の集まり。<strong>写真・複雑な色</strong>に最適！拡大するとギザギザ(ジャギー)が出る。</span>
+                            </div>
+                            <div class="cmp-card g">
+                                <strong>📐 ベクタ形式（SVG/フォント）</strong>
+                                <span>座標と数式で描画。<strong>ロゴ・ピクトグラム</strong>に最適！何倍拡大しても輪郭が滑らか。</span>
+                            </div>
+                        </div>
+
+                        <div class="check-card" id="s3-quiz-card">
+                            <div class="check-q" id="s3-quiz-q">🔒 まず倍率を「10× 以上」にズームして、左側のジャギーを確認しよう！</div>
+                            <div class="check-opts" id="s3-quiz-opts"></div>
+                        </div>
+                    </div>
+
+                    <!-- STAGE 4 パネル -->
+                    <div class="ctrl-panel" id="panel-stage-4">
+                        <div class="mission-box">
+                            <div class="mission-head">
+                                <span class="m-pill">MISSION 4 / 4 (2026共通テスト追試型)</span>
+                                <strong>パンク寸前の動画(900 MB)を3つの作戦で削減実験！</strong>
+                            </div>
+                            <p class="mission-desc">
+                                元動画：<code>1000×500画素 · 24bit(3B) · 60fps · 10秒 = 900 MB</code>。<br>
+                                3つの削減スイッチをすべて試して、<strong>変換後のデータ量が小さい順</strong>を見抜け！
+                            </p>
+                        </div>
+
+                        <div class="video-ops">
+                            <button type="button" class="vop-btn" data-vop="orig" id="vop-orig">
+                                <strong>🎬 元動画</strong><small>900 MB (1倍)</small>
+                            </button>
+                            <button type="button" class="vop-btn" data-vop="a" id="vop-a">
+                                <strong>あ：縦横の画素を1/2</strong><small id="vop-a-sub">クリックして実験</small>
+                            </button>
+                            <button type="button" class="vop-btn" data-vop="b" id="vop-b">
+                                <strong>い：60fps → 30fps</strong><small id="vop-b-sub">クリックして実験</small>
+                            </button>
+                            <button type="button" class="vop-btn" data-vop="c" id="vop-c">
+                                <strong>う：256階調グレー化</strong><small id="vop-c-sub">クリックして実験</small>
+                            </button>
+                        </div>
+
+                        <div class="check-card" id="s4-quiz-card">
+                            <div class="check-q" id="s4-quiz-q">🔒 まず「あ・い・う」の3ボタンをすべて押して変換後サイズを計測しよう！（0/3）</div>
+                            <div class="check-opts" id="s4-quiz-opts"></div>
+                        </div>
+                    </div>
+
+                    <!-- 次のステージ／クリアへ進むナビ -->
+                    <div class="stage-footer-bar">
+                        <button type="button" class="footer-nav-btn" id="btn-prev-stage">◀ 前へ</button>
+                        <button type="button" class="footer-nav-btn primary" id="btn-next-stage">次のステージへ ▶</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 3. クリア＆認定免許証画面 ========== -->
+        <section id="screen-clear" class="screen">
+            <div class="clear-wrap">
+                <div class="clear-top-grid">
+                    <div class="clear-banner-col">
+                        <img src="./rgb_studio_clear.jpg" alt="脱力ボクバナナとたこ焼きのクリア祝賀" class="clear-hero-img">
+                        <div class="clear-quote">
+                            「4ミッション全部撮れたバナ…名誉フォトグラファー賞より、今すぐ温かいコタツで14時間爆睡したいバナ…」
+                        </div>
+                        <div id="stamp-synced-chip" class="stamp-chip"></div>
+                    </div>
+                    <div class="clear-license-col">
+                        <div id="clear-license-slot"></div>
+                    </div>
+                </div>
+
+                <div class="clear-actions-row">
+                    <button type="button" class="quick-btn gold" id="btn-clear-mock">📋 共通テスト演習(2類題)に挑戦！</button>
+                    <button type="button" class="quick-btn pink" id="btn-clear-redpen">🖍️ 勘違い答案・赤ペン添削</button>
+                    <button type="button" class="quick-btn cyan" id="btn-clear-speed">⚡ 60秒スピード検定</button>
+                    <button type="button" class="quick-btn lime" id="btn-clear-back">🔁 スタジオに戻って実験</button>
+                </div>
+
+                <div id="clear-karte-slot"></div>
+                <div id="clear-passcode-slot"></div>
+            </div>
+        </section>
+    </div>
+
+    <script src="./lego-ui.js"></script>
+    <script src="./lego-suite.js"></script>
+    <script src="./main.js"></script>
+</body>
+</html>
