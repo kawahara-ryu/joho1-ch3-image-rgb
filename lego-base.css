@@ -66,22 +66,63 @@
     margin: 0;
 }
 
-/* Google Classroom 提出用あいことばBOX */
+/* Google Classroom 提出用あいことばBOX（SFC RPG濃紺×二重金枠＋朱肉ハンコ対応） */
 .lego-passcode-box {
-    background: rgba(0, 240, 255, 0.08);
-    border: 2px dashed var(--lego-cyan);
+    background: linear-gradient(135deg, rgba(16, 28, 66, 0.96), rgba(8, 15, 36, 0.98));
+    border: 2px solid #FACC15;
     border-radius: 14px;
     padding: 16px 20px;
     margin: 18px auto;
     max-width: 620px;
     text-align: center;
+    box-shadow: inset 0 0 0 2px #050914, inset 0 0 0 3.5px rgba(250, 204, 21, 0.42), 0 12px 28px rgba(0, 0, 0, 0.52);
+    position: relative;
+}
+
+.lego-passcode-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
 }
 
 .lego-passcode-head {
     font-size: 0.85rem;
     font-weight: 800;
-    color: var(--lego-cyan);
-    margin-bottom: 10px;
+    color: #FEF08A;
+    margin-bottom: 0;
+}
+
+/* リアル朱肉ハンコ印影 */
+.lego-hanko-seal {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 2.5px solid #EF4444;
+    box-shadow: inset 0 0 0 1.5px rgba(239, 68, 68, 0.72), 0 2px 8px rgba(239, 68, 68, 0.25);
+    color: #EF4444;
+    background: radial-gradient(circle, rgba(239, 68, 68, 0.14), rgba(239, 68, 68, 0.04));
+    font-size: 0.62rem;
+    font-weight: 900;
+    line-height: 1.08;
+    letter-spacing: 0.04em;
+    text-align: center;
+    transform: rotate(-8deg);
+    flex-shrink: 0;
+    user-select: none;
+    text-shadow: 0 0 1px rgba(239, 68, 68, 0.55);
+}
+
+.lego-hanko-seal.mini {
+    width: 34px;
+    height: 34px;
+    font-size: 0.54rem;
+    border-width: 2px;
 }
 
 .lego-passcode-row {
@@ -144,8 +185,8 @@
 }
 
 .lego-modal-window {
-    background: #0D1629;
-    border: 2px solid var(--lego-cyan);
+    background: linear-gradient(180deg, #101C42 0%, #0A122A 55%, #070C1D 100%);
+    border: 2.5px solid #FACC15;
     border-radius: 16px;
     width: 96vw;
     max-width: 1120px;
@@ -153,7 +194,7 @@
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+    box-shadow: inset 0 0 0 2px #050914, inset 0 0 0 3.5px rgba(250, 204, 21, 0.48), 0 22px 60px rgba(0, 0, 0, 0.72);
 }
 
 /* 演習・問題専用：ほぼフル画面ワイドワークスペース */
@@ -238,8 +279,8 @@
 
 .lego-modal-header {
     padding: 14px 20px;
-    background: #111C33;
-    border-bottom: 1px solid rgba(0, 240, 255, 0.3);
+    background: linear-gradient(90deg, #162556, #0D1738);
+    border-bottom: 1.5px solid rgba(250, 204, 21, 0.45);
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -249,12 +290,12 @@
 .lego-modal-header h3 {
     margin: 0;
     font-size: 1.02rem;
-    color: #FFFFFF;
+    color: #FEF08A;
 }
 
 .lego-modal-close {
-    background: transparent;
-    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(15, 23, 42, 0.7);
+    border: 1px solid rgba(250, 204, 21, 0.45);
     color: #FFFFFF;
     border-radius: 8px;
     padding: 4px 10px;
@@ -267,14 +308,14 @@
     flex-wrap: wrap;
     gap: 6px;
     padding: 10px 16px;
-    background: #091222;
-    border-bottom: 1px solid #1E3766;
+    background: #080E22;
+    border-bottom: 1px solid rgba(250, 204, 21, 0.25);
 }
 
 .lego-tab-btn {
-    background: #11203D;
+    background: #131F44;
     color: #CBD5E1;
-    border: 1px solid #1E3766;
+    border: 1px solid rgba(250, 204, 21, 0.35);
     border-radius: 8px;
     padding: 6px 12px;
     font-size: 0.82rem;
@@ -283,9 +324,10 @@
 }
 
 .lego-tab-btn.active {
-    background: var(--lego-cyan);
+    background: linear-gradient(135deg, #FACC15, #F59E0B);
     color: #070D19;
-    border-color: var(--lego-cyan);
+    border-color: #FEF08A;
+    font-weight: 900;
 }
 
 .lego-modal-body {
@@ -303,13 +345,18 @@
     justify-content: flex-end;
 }
 
-/* 共通テスト実戦演習（スピード小テスト・即時解説） */
+.lego-modal-window.lego-modal-wide .lego-modal-footer {
+    padding-right: 120px;
+}
+
+/* 共通テスト実戦演習（スピード小テスト・即時解説：SFC RPG濃紺×二重金枠） */
 .lego-exam-q {
-    background: #0A1426;
-    border: 1px solid #1E3766;
-    border-radius: 10px;
+    background: linear-gradient(180deg, #0D1838, #081026);
+    border: 1.5px solid rgba(250, 204, 21, 0.42);
+    border-radius: 12px;
     padding: 14px 16px;
     margin-bottom: 14px;
+    box-shadow: inset 0 0 0 1px rgba(0, 240, 255, 0.14);
 }
 
 .lego-exam-q-title {
@@ -701,5 +748,249 @@
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
     display: block;
 }
+
+/* 電卓FAB/パネルの前面保護（#ls-modal-* 上でも利用可能にする） */
+#lego-calc-fab { z-index: 100080 !important; }
+#lego-calc-panel { z-index: 100085 !important; }
+
+/* ============================================================================
+   案4：全単元アプリ共通「折りたたみ式・つみべん携帯液晶ミニ相棒ギア」
+   右下電卓(#lego-calc-fab)・計算メモ帳と非干渉の左下固定（z-index: 880）
+   ============================================================================ */
+.lego-tsumi-gear {
+    position: fixed;
+    left: 12px;
+    bottom: 12px;
+    z-index: 880;
+    width: 222px;
+    max-width: calc(100vw - 24px);
+    background: linear-gradient(180deg, #101C42 0%, #091129 100%);
+    border: 2px solid #FACC15;
+    border-radius: 14px;
+    padding: 7px 9px 8px;
+    color: #F8FAFC;
+    font-family: var(--lego-font-main);
+    box-shadow: inset 0 0 0 1.5px #050914, inset 0 0 0 2.5px rgba(250, 204, 21, 0.42), 0 10px 26px rgba(0, 0, 0, 0.62);
+    transition: opacity 0.2s ease, border-color 0.2s ease;
+}
+
+.lego-tsumi-gear.aura-cyan {
+    border-color: #38BDF8;
+    box-shadow: inset 0 0 0 1.5px #050914, 0 0 16px rgba(56, 189, 248, 0.42), 0 10px 26px rgba(0, 0, 0, 0.62);
+}
+
+.lego-tsumi-gear.aura-gold {
+    border-color: #FACC15;
+    box-shadow: inset 0 0 0 1.5px #050914, 0 0 18px rgba(250, 204, 21, 0.5), 0 10px 26px rgba(0, 0, 0, 0.62);
+}
+
+.lego-tsumi-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    margin-bottom: 5px;
+}
+
+.lego-tsumi-title {
+    font-family: var(--lego-font-mono);
+    font-size: 0.66rem;
+    font-weight: 900;
+    color: #FEF08A;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.lego-tsumi-hbtns {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    flex-shrink: 0;
+}
+
+.lego-tsumi-hbtn {
+    background: #172550;
+    color: #CBD5E1;
+    border: 1px solid rgba(250, 204, 21, 0.45);
+    border-radius: 6px;
+    padding: 1px 6px;
+    font-size: 0.68rem;
+    font-weight: 900;
+    cursor: pointer;
+    font-family: inherit;
+    line-height: 1.3;
+}
+
+.lego-tsumi-hbtn:hover {
+    background: #233875;
+    color: #FFFFFF;
+}
+
+.lego-tsumi-body {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.lego-tsumi-lcd {
+    position: relative;
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    border-radius: 9px;
+    border: 2px solid #064E3B;
+    background:
+        linear-gradient(rgba(16, 185, 129, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(16, 185, 129, 0.08) 1px, transparent 1px),
+        radial-gradient(circle at 50% 45%, #163C32 0%, #091B17 100%);
+    background-size: 6px 6px, 6px 6px, 100% 100%;
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.72);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.lego-tsumi-cv {
+    display: block;
+    image-rendering: pixelated;
+}
+
+.lego-tsumi-float-heart {
+    position: absolute;
+    top: 2px;
+    right: 4px;
+    font-size: 0.78rem;
+    pointer-events: none;
+    animation: legoHeartRise 0.85s ease-out forwards;
+}
+
+@keyframes legoHeartRise {
+    0% { opacity: 1; transform: translateY(4px); }
+    100% { opacity: 0; transform: translateY(-14px); }
+}
+
+.lego-tsumi-right {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.lego-tsumi-bubble {
+    font-size: 0.69rem;
+    font-weight: 800;
+    line-height: 1.35;
+    color: #E2E8F0;
+    background: rgba(6, 11, 24, 0.82);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    border-radius: 7px;
+    padding: 4px 6px;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.lego-tsumi-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+}
+
+.lego-tsumi-lv {
+    font-family: var(--lego-font-mono);
+    font-size: 0.64rem;
+    font-weight: 900;
+    color: #F472B6;
+    white-space: nowrap;
+}
+
+.lego-tsumi-pet-btn {
+    background: linear-gradient(135deg, #EC4899, #DB2777);
+    color: #FFFFFF;
+    border: 1px solid rgba(251, 207, 232, 0.7);
+    border-radius: 999px;
+    padding: 2px 8px;
+    font-size: 0.66rem;
+    font-weight: 900;
+    cursor: pointer;
+    font-family: inherit;
+    white-space: nowrap;
+}
+
+.lego-tsumi-pet-btn:hover {
+    filter: brightness(1.1);
+}
+
+/* 折りたたみ最小ピル状態 */
+.lego-tsumi-gear.is-folded {
+    width: auto;
+    padding: 4px 9px;
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+.lego-tsumi-gear.is-folded .lego-tsumi-head,
+.lego-tsumi-gear.is-folded .lego-tsumi-right {
+    display: none;
+}
+
+.lego-tsumi-gear.is-folded .lego-tsumi-lcd {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border-width: 1.5px;
+}
+
+.lego-tsumi-fold-pill {
+    display: none;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.72rem;
+    font-weight: 900;
+    color: #FEF08A;
+    white-space: nowrap;
+}
+
+.lego-tsumi-gear.is-folded .lego-tsumi-fold-pill {
+    display: inline-flex;
+}
+
+.lego-tsumi-mini-toast {
+    position: absolute;
+    left: 0;
+    bottom: calc(100% + 6px);
+    min-width: 168px;
+    max-width: 240px;
+    background: rgba(11, 20, 48, 0.96);
+    border: 1.5px solid #FACC15;
+    border-radius: 9px;
+    padding: 5px 8px;
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: #FEF9C3;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+    pointer-events: none;
+    display: none;
+}
+
+.lego-tsumi-gear.is-folded .lego-tsumi-mini-toast.show {
+    display: block;
+}
+
+@media (max-width: 720px) {
+    .lego-tsumi-gear {
+        left: 8px;
+        bottom: 10px;
+        width: 204px;
+    }
+}
+
 
 
