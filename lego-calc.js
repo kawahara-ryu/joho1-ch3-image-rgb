@@ -20,7 +20,7 @@
     position: fixed;
     right: 16px;
     bottom: 16px;
-    z-index: 980;
+    z-index: 100080;
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -50,7 +50,7 @@
     position: fixed;
     right: 16px;
     bottom: 66px;
-    z-index: 985;
+    z-index: 100085;
     width: 304px;
     max-width: calc(100vw - 20px);
     background: rgba(11, 16, 32, 0.97);
