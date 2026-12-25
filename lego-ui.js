@@ -244,6 +244,14 @@ const LegoUI = {
                     <div class="lego-exam-exp" style="display:${answered ? 'block' : 'none'};">
                         ${answered ? (chosen === q.ans ? '✅ <strong>正解ニャ！</strong><br>' : '❌ <strong>不正解ニャ！</strong><br>') + q.exp : ''}
                     </div>
+                    ${(answered && q.conceptCard && q.conceptCard.img) ? `
+                    <div class="lego-concept-card">
+                        <img src="${q.conceptCard.img}" alt="${q.conceptCard.title || '1コマ図解イラスト'}" loading="lazy">
+                        <div class="lego-concept-meta">
+                            <h5>${q.conceptCard.title || '🧠 1コマで一生忘れない！'}</h5>
+                            <p>${q.conceptCard.caption || ''}</p>
+                        </div>
+                    </div>` : ''}
                 `;
                 const optsWrap = box.querySelector('.lego-exam-opts');
                 q.opts.forEach((optText, oIdx) => {
@@ -271,6 +279,9 @@ const LegoUI = {
                 });
                 bodyEl.appendChild(box);
             });
+            if (window.LegoReview && typeof window.LegoReview.syncGuideUI === 'function') {
+                window.LegoReview.syncGuideUI();
+            }
         };
 
         backdrop.innerHTML = `
